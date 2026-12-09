@@ -35,6 +35,7 @@ def main():
     day_dir = Path(__file__).parent / f"day_{args.day}"
     day_dir.mkdir(exist_ok=True)
     (day_dir / "__init__.py").touch(exist_ok=True)
+    (day_dir / "input.txt").touch(exist_ok=True)
     if not (day_dir / "part1.py").exists():
         (day_dir / "part1.py").write_text(template)
     if not (day_dir / "part2.py").exists():
