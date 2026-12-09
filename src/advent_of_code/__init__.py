@@ -4,14 +4,13 @@ from pathlib import Path
 template = """
 from pathlib import Path
 
+
 def solve(input_txt: str):
     return ""
 
 
 if __name__ == "__main__":
-    tests = [
-        ("", "")
-    ]
+    tests = [("", "")]
 
     for i, (test, expected) in enumerate(tests):
         print(f"Running {i + 1}/{len(tests)}: ", end=" ")
