@@ -7,9 +7,7 @@ def solve(input_txt: str):
     if len(nums) == 0:
         raise RuntimeError("Something is wrong with the input")
     counter = Counter(nums)
-    print(counter)
     most_common = [int(x[0]) for x in sorted(counter.items(), key=lambda x: x[1])][:3]
-    print(most_common)
     return str(most_common[0] * most_common[1] * most_common[2])
 
 
