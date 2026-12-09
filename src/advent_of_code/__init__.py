@@ -10,15 +10,18 @@ def solve(input_txt: str):
 
 
 if __name__ == "__main__":
-    input_txt = (Path(__file__).parent / "input.txt").read_text()
     tests = [
         ("", "")
     ]
 
-    for test, expected in tests:
-        assert solve(test) == expected
+    for i, (test, expected) in enumerate(tests):
+        print(f"Running {i}/{len(tests)}")
+        result = solve(test)
+        assert solve(test) == expected, f"{result} != {expected}"
 
-    print(solve(input_txt))
+    input_file = Path(__file__).parent / "input.txt"
+    if input_file.exists():
+        print(solve(input_file.read_text()))
 """.strip()
 
 
