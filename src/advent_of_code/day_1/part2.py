@@ -3,10 +3,7 @@ from pathlib import Path
 
 
 def solve(input_txt: str):
-    nums = input_txt.strip().splitlines()
-    if len(nums) == 0:
-        raise RuntimeError("Something is wrong with the input")
-    counter = Counter(nums)
+    counter = Counter(input_txt.splitlines())
     most_common = [int(x[0]) for x in sorted(counter.items(), key=lambda x: x[1])][:3]
     return str(most_common[0] * most_common[1] * most_common[2])
 
@@ -46,4 +43,6 @@ if __name__ == "__main__":
 
     input_file = Path(__file__).parent / "input.txt"
     if input_file.exists():
-        print(solve(input_file.read_text()))
+        input_txt = input_file.read_text().strip()
+        if not input_txt:
+            raise RuntimeError("Something is wrong with the input")
