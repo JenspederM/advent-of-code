@@ -15,13 +15,15 @@ if __name__ == "__main__":
     ]
 
     for i, (test, expected) in enumerate(tests):
-        print(f"Running {i}/{len(tests)}")
+        print(f"Running {i + 1}/{len(tests)}: ", end=" ")
         result = solve(test)
-        assert solve(test) == expected, f"{result} != {expected}"
+        assert result == expected, f"{result} != {expected}"
+        print("OK")
 
     input_file = Path(__file__).parent / "input.txt"
     if input_file.exists():
-        print(solve(input_file.read_text()))
+        input_txt = input_file.read_text().strip()
+        print(solve(input_txt))
 """.strip()
 
 
