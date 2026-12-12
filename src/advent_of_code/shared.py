@@ -1,3 +1,6 @@
+import math
+
+
 class IVec2:
     def __init__(self, x, y):
         self.x = x
@@ -20,3 +23,6 @@ class IVec2:
 
     def manhattan(self, other: "IVec2") -> int:
         return abs(self.x - other.x) + abs(self.y - other.y)
+
+    def euclidean(self, other: "IVec2") -> float:
+        return math.sqrt(math.pow(other.x - self.x, 2) + math.pow(other.y - self.y, 2))
