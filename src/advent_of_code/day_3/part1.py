@@ -18,7 +18,7 @@ def solve(input_txt: str):
     nrows = len(input_txt.splitlines()[0])
     positions = parse(input_txt)
     n_squares = 0
-    for i, current in enumerate(positions):
+    for current in positions:
         candidates = positions.difference({current})
         for j in range(nrows):
             top_right = IVec2(current.x + j, current.y)
